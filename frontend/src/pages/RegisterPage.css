@@ -1,0 +1,8 @@
+/* RegisterPage-specific styles */
+
+/* Heading glow effect */
+.register-heading {
+  text-shadow:
+    0 0 40px rgba(139, 92, 246, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}

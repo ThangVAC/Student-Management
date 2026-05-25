@@ -1,0 +1,153 @@
+@layer base {
+  :root {
+    --heroui-background: 240 237 255;
+    --heroui-foreground: 30 30 60;
+    --glass-white: rgba(255, 255, 255, 0.72);
+    --glass-white-light: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.45);
+    --glass-shadow: 0 8px 32px rgba(80, 60, 160, 0.12);
+    --accent-purple: #7c3aed;
+    --accent-blue: #3b82f6;
+    --accent-indigo: #6366f1;
+  }
+
+  body {
+    @apply antialiased;
+    background: linear-gradient(
+      135deg,
+      #f8fafc 0%,
+      #f1f5f9 25%,
+      #e0e7ff 50%,
+      #ede9fe 75%,
+      #f8fafc 100%
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+    background-position: 0% 50%;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    color: #1e1b4b;
+  }
+
+  /* Ambient light overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(
+        ellipse at 15% 20%,
+        rgba(139, 92, 246, 0.08) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 85% 75%,
+        rgba(59, 130, 246, 0.08) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 50% 50%,
+        rgba(99, 102, 241, 0.05) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse at 70% 10%,
+        rgba(167, 139, 250, 0.06) 0%,
+        transparent 45%
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    25% {
+      background-position: 50% 0%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    75% {
+      background-position: 50% 100%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px) scale(1);
+    }
+    33% {
+      transform: translateY(-20px) scale(1.03);
+    }
+    66% {
+      transform: translateY(-10px) scale(0.97);
+    }
+  }
+
+  @keyframes pulseGlow {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  @keyframes liquidShimmer {
+    0% {
+      transform: translateX(-100%) skewX(-15deg);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(300%) skewX(-15deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes iridescent {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes successPop {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}

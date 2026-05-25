@@ -1,0 +1,18 @@
+{
+  "name": "qlsv-monorepo",
+  "version": "1.0.0",
+  "description": "Quản lý sinh viên - Monorepo với Frontend, Backend và AI Service",
+  "scripts": {
+    "dev": "start cmd /k \"cd frontend && npm run dev\" && start cmd /k \"cd backend && npm run dev\" && start cmd /k \"cd ai-service && python main.py\"",
+    "dev:all": "start cmd /k \"cd frontend && npm run dev\" && start cmd /k \"cd backend && npm run dev\" && start cmd /k \"npm run dev:ai\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:ai": "cd ai-service && python main.py",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../ai-service/Facial_Recognition_Attendance_System-main && pip install -r requirements.txt",
+    "build": "cd frontend && npm run build && cd ../backend && npm run build"
+  },
+  "devDependencies": {
+    "@types/email-templates": "^10.0.4",
+    "eslint": "^10.0.2"
+  }
+}

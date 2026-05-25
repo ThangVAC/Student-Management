@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+opencv-python
+numpy
+insightface
+scikit-learn
+onnxruntime
+pymysql
+python-dotenv
+python-multipart
+cryptography
